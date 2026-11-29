@@ -1,71 +1,44 @@
-
-class DSU {
-private:
-    vector<int> parent;
-    vector<int> rank;
-
+class Solution {
 public:
-    DSU(int n) : parent(n), rank(n, 0) {
-        iota(parent.begin(), parent.end(), 0);
-    }
+    vector<int> parent;
 
     int find(int x) {
-        if (parent[x] != x) {
+        if (parent[x] != x)
             parent[x] = find(parent[x]);
-        }
         return parent[x];
     }
 
-    void unite(int a, int b) {
-        int ra = find(a);
-        int rb = find(b);
-        if (ra == rb) return;
+    vector<bool> friendRequests(int n, vector<vector<int>>& restrictions,
+                                vector<vector<int>>& requests) {
+        parent.resize(n);
+        iota(parent.begin(), parent.end(), 0);
 
-        if (rank[ra] < rank[rb]) {
-            swap(ra, rb);
-        }
-        parent[rb] = ra;
-        if (rank[ra] == rank[rb]) {
-            rank[ra]++;
-        }
-    }
-};
+        vector<bool> result;
 
-class Solution {
-public:
-    vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {
-        DSU dsu(n);
-        vector<bool> ans;
-        ans.reserve(requests.size());
+        for (auto& req : requests) {
+            int u = find(req[0]);
+            int v = find(req[1]);
 
-        for (const auto& req : requests) {
-            int ru = dsu.find(req[0]);
-            int rv = dsu.find(req[1]);
+            bool valid = true;
 
-            if (ru == rv) {
-                ans.push_back(true);
-                continue;
-            }
+            for (auto& r : restrictions) {
+                int x = find(r[0]);
+                int y = find(r[1]);
 
-            bool allowed = true;
-            for (const auto& res : restrictions) {
-                int rx = dsu.find(res[0]);
-                int ry = dsu.find(res[1]);
-
-                if ((rx == ru && ry == rv) || (rx == rv && ry == ru)) {
-                    allowed = false;
+                if ((u == x && v == y) || (u == y && v == x)) {
+                    valid = false;
                     break;
                 }
             }
 
-            if (allowed) {
-                dsu.unite(ru, rv);
-                ans.push_back(true);
+            if (valid) {
+                parent[u] = v;
+                result.push_back(true);
             } else {
-                ans.push_back(false);
+                result.push_back(false);
             }
         }
 
-        return ans;
+        return result;
     }
 };
