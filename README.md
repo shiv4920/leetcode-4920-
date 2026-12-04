@@ -11,6 +11,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0039-combination-sum](https://github.com/shiv4920/leetcode-4920-/tree/master/0039-combination-sum) |
 | [0049-group-anagrams](https://github.com/shiv4920/leetcode-4920-/tree/master/0049-group-anagrams) |
 | [0074-search-a-2d-matrix](https://github.com/shiv4920/leetcode-4920-/tree/master/0074-search-a-2d-matrix) |
+| [0088-merge-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0088-merge-sorted-array) |
 | [0136-single-number](https://github.com/shiv4920/leetcode-4920-/tree/master/0136-single-number) |
 | [0153-find-minimum-in-rotated-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0153-find-minimum-in-rotated-sorted-array) |
 | [0167-two-sum-ii-input-array-is-sorted](https://github.com/shiv4920/leetcode-4920-/tree/master/0167-two-sum-ii-input-array-is-sorted) |
@@ -144,6 +145,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0026-remove-duplicates-from-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0026-remove-duplicates-from-sorted-array) |
 | [0061-rotate-list](https://github.com/shiv4920/leetcode-4920-/tree/master/0061-rotate-list) |
+| [0088-merge-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0088-merge-sorted-array) |
 | [0167-two-sum-ii-input-array-is-sorted](https://github.com/shiv4920/leetcode-4920-/tree/master/0167-two-sum-ii-input-array-is-sorted) |
 | [0344-reverse-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0344-reverse-string) |
 | [0653-two-sum-iv-input-is-a-bst](https://github.com/shiv4920/leetcode-4920-/tree/master/0653-two-sum-iv-input-is-a-bst) |
@@ -207,6 +209,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0049-group-anagrams](https://github.com/shiv4920/leetcode-4920-/tree/master/0049-group-anagrams) |
+| [0088-merge-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0088-merge-sorted-array) |
 | [0169-majority-element](https://github.com/shiv4920/leetcode-4920-/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0215-kth-largest-element-in-an-array) |
 | [0217-contains-duplicate](https://github.com/shiv4920/leetcode-4920-/tree/master/0217-contains-duplicate) |
