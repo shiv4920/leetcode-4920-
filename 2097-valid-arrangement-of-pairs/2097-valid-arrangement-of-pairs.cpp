@@ -1,20 +1,8 @@
 
 class Solution {
 public:
-    unordered_map<int, vector<int>> adj;
-    vector<vector<int>> ans;
-
-    void dfs(int node) {
-        while (!adj[node].empty()) {
-            int next = adj[node].back();
-            adj[node].pop_back();
-
-            dfs(next);
-            ans.push_back({node, next});
-        }
-    }
-
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
+        unordered_map<int, vector<int>> adj;
         unordered_map<int, int> degree;
 
         for (auto &p : pairs) {
@@ -32,9 +20,32 @@ public:
             }
         }
 
-        dfs(start);
+        stack<int> st;
+        vector<int> path;
 
-        reverse(ans.begin(), ans.end());
+        st.push(start);
+
+        while (!st.empty()) {
+            int node = st.top();
+
+            if (!adj[node].empty()) {
+                int next = adj[node].back();
+                adj[node].pop_back();
+                st.push(next);
+            }
+            else {
+                path.push_back(node);
+                st.pop();
+            }
+        }
+
+        reverse(path.begin(), path.end());
+
+        vector<vector<int>> ans;
+
+        for (int i = 0; i + 1 < path.size(); i++) {
+            ans.push_back({path[i], path[i + 1]});
+        }
 
         return ans;
     }
