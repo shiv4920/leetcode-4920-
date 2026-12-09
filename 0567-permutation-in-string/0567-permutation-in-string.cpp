@@ -21,7 +21,7 @@ public:
             freq[s2[j]-'a']--;
             if(j-i+1==m){
                 if(fun(freq))
-                  count++;
+                  count=1;
                 freq[s2[i]-'a']++;
                 i++;  
             }
