@@ -153,6 +153,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0167-two-sum-ii-input-array-is-sorted](https://github.com/shiv4920/leetcode-4920-/tree/master/0167-two-sum-ii-input-array-is-sorted) |
 | [0344-reverse-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0344-reverse-string) |
 | [0349-intersection-of-two-arrays](https://github.com/shiv4920/leetcode-4920-/tree/master/0349-intersection-of-two-arrays) |
+| [0567-permutation-in-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0567-permutation-in-string) |
 | [0653-two-sum-iv-input-is-a-bst](https://github.com/shiv4920/leetcode-4920-/tree/master/0653-two-sum-iv-input-is-a-bst) |
 | [1385-find-the-distance-value-between-two-arrays](https://github.com/shiv4920/leetcode-4920-/tree/master/1385-find-the-distance-value-between-two-arrays) |
 | [2911-minimum-changes-to-make-k-semi-palindromes](https://github.com/shiv4920/leetcode-4920-/tree/master/2911-minimum-changes-to-make-k-semi-palindromes) |
@@ -290,6 +291,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0387-first-unique-character-in-a-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0387-first-unique-character-in-a-string) |
 | [0409-longest-palindrome](https://github.com/shiv4920/leetcode-4920-/tree/master/0409-longest-palindrome) |
 | [0560-subarray-sum-equals-k](https://github.com/shiv4920/leetcode-4920-/tree/master/0560-subarray-sum-equals-k) |
+| [0567-permutation-in-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0567-permutation-in-string) |
 | [0621-task-scheduler](https://github.com/shiv4920/leetcode-4920-/tree/master/0621-task-scheduler) |
 | [0648-replace-words](https://github.com/shiv4920/leetcode-4920-/tree/master/0648-replace-words) |
 | [0653-two-sum-iv-input-is-a-bst](https://github.com/shiv4920/leetcode-4920-/tree/master/0653-two-sum-iv-input-is-a-bst) |
@@ -360,6 +362,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0387-first-unique-character-in-a-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0387-first-unique-character-in-a-string) |
 | [0409-longest-palindrome](https://github.com/shiv4920/leetcode-4920-/tree/master/0409-longest-palindrome) |
 | [0434-number-of-segments-in-a-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0434-number-of-segments-in-a-string) |
+| [0567-permutation-in-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0567-permutation-in-string) |
 | [0648-replace-words](https://github.com/shiv4920/leetcode-4920-/tree/master/0648-replace-words) |
 | [0678-valid-parenthesis-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0678-valid-parenthesis-string) |
 | [0692-top-k-frequent-words](https://github.com/shiv4920/leetcode-4920-/tree/master/0692-top-k-frequent-words) |
@@ -725,6 +728,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0076-minimum-window-substring](https://github.com/shiv4920/leetcode-4920-/tree/master/0076-minimum-window-substring) |
 | [0219-contains-duplicate-ii](https://github.com/shiv4920/leetcode-4920-/tree/master/0219-contains-duplicate-ii) |
 | [0239-sliding-window-maximum](https://github.com/shiv4920/leetcode-4920-/tree/master/0239-sliding-window-maximum) |
+| [0567-permutation-in-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0567-permutation-in-string) |
 | [0643-maximum-average-subarray-i](https://github.com/shiv4920/leetcode-4920-/tree/master/0643-maximum-average-subarray-i) |
 | [0904-fruit-into-baskets](https://github.com/shiv4920/leetcode-4920-/tree/master/0904-fruit-into-baskets) |
 | [1425-constrained-subsequence-sum](https://github.com/shiv4920/leetcode-4920-/tree/master/1425-constrained-subsequence-sum) |
