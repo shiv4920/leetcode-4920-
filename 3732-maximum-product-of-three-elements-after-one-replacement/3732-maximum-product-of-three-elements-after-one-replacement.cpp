@@ -2,17 +2,16 @@ class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
         int n=nums.size();
-        vector<int>nums1;
-        long long pro=1;
+        int maxi1=INT_MIN;
+        int maxi2=INT_MIN;
         for(int i=0;i<n;i++){
-            if(nums[i]<0){
-                nums1.push_back(-nums[i]);
-            }else{
-                nums1.push_back(nums[i]);
+            if(abs(nums[i])>maxi1){
+                maxi2=maxi1;
+                maxi1=abs(nums[i]);
+            }else if(abs(nums[i])>maxi2){
+                maxi2=abs(nums[i]);
             }
         }
-        sort(nums1.rbegin(),nums1.rend());
-        pro=pro*nums1[0]*nums1[1]*1e5;
-        return pro;
+        return 1LL*maxi1*maxi2*1e5;
     }
 };
