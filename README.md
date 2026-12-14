@@ -10,6 +10,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0034-find-first-and-last-position-of-element-in-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0034-find-first-and-last-position-of-element-in-sorted-array) |
 | [0039-combination-sum](https://github.com/shiv4920/leetcode-4920-/tree/master/0039-combination-sum) |
 | [0049-group-anagrams](https://github.com/shiv4920/leetcode-4920-/tree/master/0049-group-anagrams) |
+| [0053-maximum-subarray](https://github.com/shiv4920/leetcode-4920-/tree/master/0053-maximum-subarray) |
 | [0074-search-a-2d-matrix](https://github.com/shiv4920/leetcode-4920-/tree/master/0074-search-a-2d-matrix) |
 | [0088-merge-sorted-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0088-merge-sorted-array) |
 | [0136-single-number](https://github.com/shiv4920/leetcode-4920-/tree/master/0136-single-number) |
@@ -217,6 +218,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Divide and Conquer
 |  |
 | ------- |
+| [0053-maximum-subarray](https://github.com/shiv4920/leetcode-4920-/tree/master/0053-maximum-subarray) |
 | [0169-majority-element](https://github.com/shiv4920/leetcode-4920-/tree/master/0169-majority-element) |
 | [0215-kth-largest-element-in-an-array](https://github.com/shiv4920/leetcode-4920-/tree/master/0215-kth-largest-element-in-an-array) |
 | [0240-search-a-2d-matrix-ii](https://github.com/shiv4920/leetcode-4920-/tree/master/0240-search-a-2d-matrix-ii) |
@@ -524,6 +526,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0022-generate-parentheses](https://github.com/shiv4920/leetcode-4920-/tree/master/0022-generate-parentheses) |
 | [0032-longest-valid-parentheses](https://github.com/shiv4920/leetcode-4920-/tree/master/0032-longest-valid-parentheses) |
+| [0053-maximum-subarray](https://github.com/shiv4920/leetcode-4920-/tree/master/0053-maximum-subarray) |
 | [0152-maximum-product-subarray](https://github.com/shiv4920/leetcode-4920-/tree/master/0152-maximum-product-subarray) |
 | [0509-fibonacci-number](https://github.com/shiv4920/leetcode-4920-/tree/master/0509-fibonacci-number) |
 | [0678-valid-parenthesis-string](https://github.com/shiv4920/leetcode-4920-/tree/master/0678-valid-parenthesis-string) |
