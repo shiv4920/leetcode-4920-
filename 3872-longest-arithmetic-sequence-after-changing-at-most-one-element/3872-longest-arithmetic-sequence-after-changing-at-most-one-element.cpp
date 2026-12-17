@@ -1,74 +1,40 @@
+// https://leetcode.com/u/I_Am_Weasel/
 class Solution {
 public:
     int longestArithmetic(vector<int>& nums) {
-        int n = nums.size();
+        int n = static_cast<int>(nums.size());
+        int ans = 3;
+        int i = 1;
 
-        vector<int> left(n, 1), right(n, 1);
-
-        // Longest arithmetic subarray ending at i
-        for (int i = 1; i < n; i++) {
-            left[i] = 2;
-
-            if (i >= 2 &&
-                nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) {
-                left[i] = left[i - 1] + 1;
-            }
-        }
-
-        // Longest arithmetic subarray starting at i
-        for (int i = n - 2; i >= 0; i--) {
-            right[i] = 2;
-
-            if (i + 2 < n &&
-                nums[i + 1] - nums[i] == nums[i + 2] - nums[i + 1]) {
-                right[i] = right[i + 1] + 1;
-            }
-        }
-
-        int ans = 2;
-
-        for (int i = 0; i < n; i++) {
-            ans = max(ans, left[i]);
-            ans = max(ans, right[i]);
-
-            // Replace first element
-            if (i == 0) {
-                ans = max(ans, right[1] + 1);
+        while (true) {
+            int start = i - 1;
+            int d = nums[i] - nums[start];
+            ++i;
+            while (i < n && nums[i] - nums[i - 1] == d) {
+                ++i;
             }
 
-            // Replace last element
-            else if (i == n - 1) {
-                ans = max(ans, left[n - 2] + 1);
+            int cand = i - start + ((start >= 2 && nums[start] - nums[start - 2] == 2 * d) ? 2 : (start > 0 ? 1 : 0));
+            if (cand > ans) {
+                ans = cand;
             }
 
-            else {
-                // Use only left or right side
-                ans = max(ans, left[i - 1] + 1);
-                ans = max(ans, right[i + 1] + 1);
+            if (i == n) {
+                return ans;
+            }
 
-                // Join left and right sides
-                int diff = nums[i + 1] - nums[i - 1];
-
-                if (diff % 2 == 0) {
-                    int d = diff / 2;
-
-                    int l = 1, r = 1;
-
-                    if (i >= 2 &&
-                        nums[i - 1] - nums[i - 2] == d) {
-                        l = left[i - 1];
-                    }
-
-                    if (i + 2 < n &&
-                        nums[i + 2] - nums[i + 1] == d) {
-                        r = right[i + 1];
-                    }
-
-                    ans = max(ans, l + r + 1);
+            if (i + 1 < n && nums[i + 1] - nums[i - 1] == 2 * d) {
+                int j = i + 2;
+                while (j < n && nums[j] - nums[j - 1] == d) {
+                    ++j;
                 }
+                cand = j - start;
+            } else {
+                cand = i - start + 1;
+            }
+            if (cand > ans) {
+                ans = cand;
             }
         }
-
-        return min(ans, n);
     }
 };
