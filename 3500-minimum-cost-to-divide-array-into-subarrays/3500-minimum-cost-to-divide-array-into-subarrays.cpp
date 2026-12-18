@@ -1,80 +1,59 @@
-
 class Solution {
-public:
-    using ll = long long;
-
     struct Line {
-        ll m, b;
+        long long slope;
+        long long intercept;
 
-        ll query(ll x) const {
-            return m * x + b;
+        long long evaluate(long long x) const {
+            return slope * x + intercept;
         }
     };
 
-    bool bad(Line a, Line b, Line c) {
-        return (__int128)(b.b - a.b) * (b.m - c.m)
-             >= (__int128)(c.b - b.b) * (a.m - b.m);
-    }
-
-    long long minimumCost(vector<int>& nums, vector<int>& cost, int k) {
-        int n = nums.size();
-
-        vector<ll> P(n + 1, 0), C(n + 1, 0);
-
-        for (int i = 0; i < n; i++) {
-            P[i + 1] = P[i] + nums[i];
-            C[i + 1] = C[i] + cost[i];
+public:
+    long long minimumCost(std::vector<int>& nums, std::vector<int>& cost, int k) {
+        const int n = static_cast<int>(nums.size());
+        long long totalCost = 0;
+        for (int value : cost) {
+            totalCost += value;
         }
 
-        const ll INF = LLONG_MAX / 4;
+        std::vector<Line> hull(n + 1);
+        int head = 0;
+        int tail = 1;
+        hull[0] = {0, 0};
 
-        vector<ll> prev(n + 1, INF);
-        vector<ll> curr(n + 1, INF);
+        long long numsPrefix = 0;
+        long long costPrefix = 0;
+        long long dp = 0;
 
-        prev[0] = 0;
+        for (int i = 0; i < n; ++i) {
+            numsPrefix += nums[i];
+            costPrefix += cost[i];
 
-        ll ans = INF;
-
-        for (int t = 1; t <= n; t++) {
-            fill(curr.begin(), curr.end(), INF);
-
-            deque<Line> dq;
-
-            for (int i = t; i <= n; i++) {
-
-                int j = i - 1;
-
-                if (prev[j] != INF) {
-                    Line nw = {-C[j], prev[j]};
-
-                    while (dq.size() >= 2 &&
-                           bad(dq[dq.size() - 2],
-                               dq[dq.size() - 1], nw)) {
-                        dq.pop_back();
-                    }
-
-                    dq.push_back(nw);
-                }
-
-                ll x = P[i] + 1LL * k * t;
-
-                while (dq.size() >= 2 &&
-                       dq[0].query(x) >= dq[1].query(x)) {
-                    dq.pop_front();
-                }
-
-                if (!dq.empty()) {
-                    curr[i] = P[i] * C[i]
-                            + 1LL * k * t * C[i]
-                            + dq.front().query(x);
-                }
+            while (tail - head >= 2 &&
+                   hull[head + 1].evaluate(numsPrefix) <=
+                       hull[head].evaluate(numsPrefix)) {
+                ++head;
             }
 
-            ans = min(ans, curr[n]);
+            dp = numsPrefix * costPrefix + k * totalCost +
+                 hull[head].evaluate(numsPrefix);
 
-            prev.swap(curr);
+            Line next{-costPrefix, dp - k * costPrefix};
+
+            while (tail - head >= 2) {
+                const Line& a = hull[tail - 2];
+                const Line& b = hull[tail - 1];
+
+                if ((b.intercept - a.intercept) * (b.slope - next.slope) <
+                    (next.intercept - b.intercept) * (a.slope - b.slope)) {
+                    break;
+                }
+                --tail;
+            }
+
+            hull[tail++] = next;
         }
 
-        return ans;
+        return dp;
     }
 };
