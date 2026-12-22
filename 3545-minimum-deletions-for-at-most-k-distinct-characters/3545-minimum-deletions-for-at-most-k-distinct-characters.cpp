@@ -2,21 +2,24 @@ class Solution {
 public:
     int minDeletion(string s, int k) {
         int n=s.length();
-        vector<int>mp(26,0);
-        for(int i=0;i<n;i++){
-            mp[s[i]-'a']++;
-        }
-        int p=mp.size();
         int mini=0;
-        sort(mp.begin(),mp.end());
-        if(p==k)
-          return mini;
-        for(int val:mp){
-            if(p>k){
-                mini+=val;
-                p=p-1;
-            }
+        unordered_map<char,int>mp;
+        for(int i=0;i<n;i++){
+            mp[s[i]]++;
         }
-        return mini;
+        if(mp.size()<=k)
+          return mini;
+        int m=mp.size();
+        vector<int>w;
+        for(auto x:mp){
+            w.push_back(x.second);
+        }
+        sort(w.begin(),w.end());
+        for(int i=0;i<w.size();i++){
+            if(m>k)
+             mini+=w[i];
+             m-=1;
+        } 
+        return mini; 
     }
 };
