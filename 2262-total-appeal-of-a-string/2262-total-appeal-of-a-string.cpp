@@ -1,17 +1,14 @@
 class Solution {
-    typedef long long ll;
 public:
     long long appealSum(string s) {
-        int n=s.length();
-        vector<int>last(26,-1);
-        ll result=0;
+        vector<int>v(26,-1);
+        int n=s.size();
+        long long ans=0;
         for(int i=0;i<n;i++){
-          char ch=s[i]-'a';
-          int leftStart=(i-last[ch]);
-          int rightEnd=(n-i);
-          result+=1LL*leftStart*rightEnd;
-          last[ch]=i;
+            int c= s[i]-'a';
+            ans+=1LL*(i-v[c])*(n-i);
+            v[c]=i;
         }
-        return result;
+        return ans;
     }
 };
