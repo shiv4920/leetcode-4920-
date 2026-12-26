@@ -3,10 +3,10 @@ public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
         int n=bulbs.size();
         int arr[100]={0};
+         vector<int>ans;
         for(int i=0;i<n;i++){
             arr[bulbs[i]-1]++;
         }
-        vector<int>ans;
         for(int i=0;i<100;i++){
             if(arr[i]%2!=0){
                 ans.push_back(i+1);
