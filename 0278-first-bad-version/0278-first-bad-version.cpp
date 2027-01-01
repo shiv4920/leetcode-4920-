@@ -9,7 +9,7 @@ public:
         while(low<=high){
             int mid=low+(high-low)/2;
             if(isBadVersion(mid)==false){
-              low = mid+1;
+                low=mid+1;
             }else{
                 mini=min(mini,mid);
                 high=mid-1;
